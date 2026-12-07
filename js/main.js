@@ -1,7 +1,7 @@
 const WHATSAPP_NUMBER = "923555766687";
 function sendBooking(d) {
   const message = ["SERVICE BOOKING REQUEST","-----------------------","Provider: Kamil Hussain","Customer Name: "+d.name,"Contact Number: "+d.phone,"Service Type: "+d.service,"Price Basis: "+d.price,"Customer Location: "+d.location,"Requirements: "+(d.details||"Not provided"),"","Please confirm availability, exact price and next steps.","Thank you."].join("\n");
-  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
+  window.open("https://wa.me/"+(window.KAMIL_WHATSAPP_NUMBER || WHATSAPP_NUMBER)+"?text="+encodeURIComponent(message),"_blank","noopener");
 }
 document.addEventListener("DOMContentLoaded",()=>{
   const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");
