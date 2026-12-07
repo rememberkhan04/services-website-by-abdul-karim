@@ -1,19 +1,19 @@
 import {supabase} from "./supabase-client.js";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const wa=n=>"https://wa.me/"+String(n||"").replace(/\\D/g,"");
+const wa=n=>"https://wa.me/"+String(n||"").replace(/\D/g,"");
 const price=s=>s.pricing_unit==="custom"?"Contact for price":Number(s.price||0).toLocaleString("en-PK")+" PKR / "+({per_visit:"Per Visit",per_day:"Per Day",per_month:"Per Month"}[s.pricing_unit]||"");
 async function load(){
  const [sr,rr]=await Promise.all([supabase.from("site_settings").select("*").eq("id",1).maybeSingle(),supabase.from("services").select("*").eq("active",true).order("sort_order").order("name")]);
  const s=sr.data,services=rr.data||[];
  if(s){
   document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{a.href=wa(s.whatsapp_number);});
-  document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href="tel:"+String(s.whatsapp_number||"").replace(/\\D/g,"");});
+  document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href="tel:"+String(s.whatsapp_number||"").replace(/\D/g,"");});
   document.querySelectorAll(".footer-contact p").forEach(p=>p.innerHTML='<i class="fa-solid fa-location-dot"></i> '+esc(s.address));
   document.querySelectorAll(".footer-contact a[href^='tel:']").forEach(a=>a.textContent=s.contact_phone);
   document.querySelectorAll(".map-frame").forEach(f=>{if(s.map_embed_url)f.src=s.map_embed_url;});
   document.querySelectorAll(".contact-item").forEach(el=>{const t=el.querySelector("b")?.textContent,small=el.querySelector("small");if(!small)return;if(t==="Call Kamil"){const a=document.createElement("a");a.href="tel:"+s.whatsapp_number;a.textContent=s.contact_phone;small.replaceChildren(a);}if(t==="Business location")small.textContent=s.address;if(t==="WhatsApp"){const a=document.createElement("a");a.href=wa(s.whatsapp_number);a.textContent="Chat directly with Kamil";small.replaceChildren(a);}});
   [["Facebook",s.facebook_url],["TikTok",s.tiktok_url],["Instagram",s.instagram_url]].forEach(([name,url])=>document.querySelectorAll(".social-links a[aria-label='"+name+"']").forEach(a=>{if(url){a.href=url;a.target="_blank";a.rel="noopener";}else a.hidden=true;}));
-  window.KAMIL_WHATSAPP_NUMBER=String(s.whatsapp_number||"").replace(/\\D/g,"");
+  window.KAMIL_WHATSAPP_NUMBER=String(s.whatsapp_number||"").replace(/\D/g,"");window.KAMIL_OWNER_NAME=s.owner_name||"Kamil Hussain";document.querySelectorAll(".brand").forEach(el=>{const t=el.querySelector("span:last-child");if(t&&s.business_name)t.childNodes[0].textContent=s.business_name;});
  }
  if(!services.length)return;
  const grid=document.querySelector("#services .service-grid");
