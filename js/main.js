@@ -17,8 +17,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   }));
   if(modal){modal.querySelector(".booking-close")?.addEventListener("click",close);modal.addEventListener("click",e=>{if(e.target===modal)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});}
   if(form)form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);sendBooking({name:d.get("name"),phone:d.get("phone"),location:d.get("location"),details:d.get("details"),service:form.dataset.service,price:form.dataset.price});close();});
-  const search=document.querySelector("#service-search"),input=document.querySelector("#search-input"),cards=[...document.querySelectorAll(".service-card")],empty=document.querySelector("#search-empty");
-  function filter(q){let n=0;cards.forEach(c=>{const ok=(c.dataset.service+" "+c.innerText).toLowerCase().includes(q.toLowerCase());c.hidden=!ok;if(ok)n++;});if(empty)empty.hidden=n!==0;if(q)document.querySelector("#services")?.scrollIntoView({behavior:"smooth",block:"start"});}
+  const search=document.querySelector("#service-search"),input=document.querySelector("#search-input"),empty=document.querySelector("#search-empty");
+  function filter(q){let n=0;document.querySelectorAll(".service-card").forEach(c=>{const ok=(c.dataset.service+" "+c.innerText).toLowerCase().includes(q.toLowerCase());c.hidden=!ok;if(ok)n++;});if(empty)empty.hidden=n!==0;if(q)document.querySelector("#services")?.scrollIntoView({behavior:"smooth",block:"start"});}
   if(search&&input){search.addEventListener("submit",e=>{e.preventDefault();filter(input.value.trim());});input.addEventListener("input",()=>{if(!input.value.trim())filter("");});}
   const contact=document.querySelector("#whatsapp-contact-form");
   if(contact)contact.addEventListener("submit",e=>{e.preventDefault();if(!contact.reportValidity())return;const d=new FormData(contact);sendBooking({name:d.get("name"),phone:d.get("phone"),location:d.get("location"),details:d.get("message"),service:d.get("service")||"General enquiry",price:"To be discussed"});});
