@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.querySelectorAll(".book-service").forEach(btn=>btn.addEventListener("click",()=>{
     if(!modal||!form)return;form.reset();form.dataset.service=btn.dataset.service||"General enquiry";form.dataset.price=btn.dataset.price||"To be discussed";
     document.querySelector("#booking-service-name").textContent=form.dataset.service;document.querySelector("#booking-price").textContent=form.dataset.price;
+    const priceNote=document.querySelector("#booking-price-note");if(priceNote)priceNote.hidden=!form.dataset.price.startsWith("2,000 PKR");
     modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.classList.add("booking-open");
     window.setTimeout(()=>document.querySelector("#booking-name")?.focus(),80);
   }));
