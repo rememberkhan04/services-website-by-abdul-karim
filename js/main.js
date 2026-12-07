@@ -1,74 +1,25 @@
 const WHATSAPP_NUMBER = "923555766687";
-
-function openBooking(serviceName, details = {}) {
-  const message = [
-    "Hello Kamil Hussain!",
-    "",
-    "I would like to enquire about your service.",
-    `Service: ${serviceName}`,
-    `Name: ${details.name || ""}`,
-    `Phone: ${details.phone || ""}`,
-    `Location: ${details.location || ""}`,
-    `Details: ${details.message || ""}`,
-    "",
-    "Please let me know about availability and pricing.",
-    "Thank you!"
-  ].join("\n");
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+function sendBooking(d) {
+  const message = ["SERVICE BOOKING REQUEST","-----------------------","Provider: Kamil Hussain","Customer Name: "+d.name,"Contact Number: "+d.phone,"Service Type: "+d.service,"Price Basis: "+d.price,"Customer Location: "+d.location,"Requirements: "+(d.details||"Not provided"),"","Please confirm availability, exact price and next steps.","Thank you."].join("\n");
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener");
 }
-
-document.addEventListener("DOMContentLoaded", () => {
-  const toggle = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".main-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      nav.classList.toggle("open", !expanded);
-    });
-  }
-
-  document.querySelectorAll(".book-service").forEach(button => {
-    button.addEventListener("click", () => openBooking(button.dataset.service));
-  });
-
-  const searchForm = document.querySelector("#service-search");
-  const searchInput = document.querySelector("#search-input");
-  const cards = [...document.querySelectorAll(".service-card")];
-  const empty = document.querySelector("#search-empty");
-  function filterServices(query) {
-    let visible = 0;
-    cards.forEach(card => {
-      const match = (card.dataset.service + " " + card.innerText).toLowerCase().includes(query.toLowerCase());
-      card.hidden = !match;
-      if (match) visible++;
-    });
-    if (empty) empty.hidden = visible !== 0;
-    const section = document.querySelector("#services");
-    if (section && query) section.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  if (searchForm && searchInput) {
-    searchForm.addEventListener("submit", event => {
-      event.preventDefault();
-      filterServices(searchInput.value.trim());
-    });
-    searchInput.addEventListener("input", () => {
-      if (!searchInput.value.trim()) filterServices("");
-    });
-  }
-
-  const contactForm = document.querySelector("#whatsapp-contact-form");
-  if (contactForm) {
-    contactForm.addEventListener("submit", event => {
-      event.preventDefault();
-      if (!contactForm.reportValidity()) return;
-      const data = new FormData(contactForm);
-      openBooking(data.get("service") || "General enquiry", {
-        name: data.get("name"), phone: data.get("phone"),
-        location: data.get("location"), message: data.get("message")
-      });
-    });
-  }
-  const year = document.querySelector("#year");
-  if (year) year.textContent = new Date().getFullYear();
+document.addEventListener("DOMContentLoaded",()=>{
+  const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");
+  if(toggle&&nav)toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));nav.classList.toggle("open",!open);});
+  const modal=document.querySelector("#booking-modal"),form=document.querySelector("#booking-form");
+  const close=()=>{if(modal){modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("booking-open");}};
+  document.querySelectorAll(".book-service").forEach(btn=>btn.addEventListener("click",()=>{
+    if(!modal||!form)return;form.reset();form.dataset.service=btn.dataset.service||"General enquiry";form.dataset.price=btn.dataset.price||"To be discussed";
+    document.querySelector("#booking-service-name").textContent=form.dataset.service;document.querySelector("#booking-price").textContent=form.dataset.price;
+    modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.classList.add("booking-open");
+    window.setTimeout(()=>document.querySelector("#booking-name")?.focus(),80);
+  }));
+  if(modal){modal.querySelector(".booking-close")?.addEventListener("click",close);modal.addEventListener("click",e=>{if(e.target===modal)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});}
+  if(form)form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);sendBooking({name:d.get("name"),phone:d.get("phone"),location:d.get("location"),details:d.get("details"),service:form.dataset.service,price:form.dataset.price});close();});
+  const search=document.querySelector("#service-search"),input=document.querySelector("#search-input"),cards=[...document.querySelectorAll(".service-card")],empty=document.querySelector("#search-empty");
+  function filter(q){let n=0;cards.forEach(c=>{const ok=(c.dataset.service+" "+c.innerText).toLowerCase().includes(q.toLowerCase());c.hidden=!ok;if(ok)n++;});if(empty)empty.hidden=n!==0;if(q)document.querySelector("#services")?.scrollIntoView({behavior:"smooth",block:"start"});}
+  if(search&&input){search.addEventListener("submit",e=>{e.preventDefault();filter(input.value.trim());});input.addEventListener("input",()=>{if(!input.value.trim())filter("");});}
+  const contact=document.querySelector("#whatsapp-contact-form");
+  if(contact)contact.addEventListener("submit",e=>{e.preventDefault();if(!contact.reportValidity())return;const d=new FormData(contact);sendBooking({name:d.get("name"),phone:d.get("phone"),location:d.get("location"),details:d.get("message"),service:d.get("service")||"General enquiry",price:"To be discussed"});});
+  const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();
 });
