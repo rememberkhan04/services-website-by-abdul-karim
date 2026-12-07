@@ -7,6 +7,7 @@ Static multi-page website for Kamil Hussain's local services in Gilgit, Gilgit-B
 - `services.html` — service descriptions and WhatsApp booking
 - `about.html` — business information
 - `contact.html` — contact details, map and WhatsApp enquiry form
+- `admin/index.html` — private admin login interface served at `/admin` (authentication is not connected yet)
 
 ## Run locally
 Open `index.html` in a browser, or use VS Code Live Server.
