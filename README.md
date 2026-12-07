@@ -12,7 +12,7 @@ Project: `https://ijdkxwpksgwfnlxhzsyj.supabase.co`
 The browser uses the publishable key in `js/supabase-config.js`. It is intended for browser use; Row Level Security protects writes. Never add a service-role or secret key to this repository.
 
 ### One-time owner setup
-1. Supabase Dashboard → Authentication → Users → invite the owner's email.
+1. Supabase Dashboard → Authentication → Settings → turn off Allow new users to sign up. Then Authentication → Users → invite the owner's email.
 2. Replace `REPLACE_WITH_OWNER_EMAIL` in `supabase/admin_setup.sql` with the exact invited email and run it in SQL Editor.
 3. Verify the query returns the owner with role `admin`; complete invite and password setup.
 4. Sign in at `/admin/`.
