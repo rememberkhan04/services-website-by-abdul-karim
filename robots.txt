@@ -4,3 +4,5 @@ Allow: /
 # Keep private administration and API endpoints out of search results.
 Disallow: /admin/
 Disallow: /api/
+
+Sitemap: https://services-website-by-abdul-karim.vercel.app/sitemap.xml
