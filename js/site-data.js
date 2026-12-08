@@ -11,6 +11,8 @@ const fallbackImages={
   "house-for-rent":"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
 };
 let servicesBySlug={};
+const defaultHeroImages=["https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2200&q=85","https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85","https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=85"];
+function initHeroCarousel(images){const hero=document.querySelector(".hero");if(!hero)return;const urls=Array.isArray(images)&&images.length>=3?images.slice(0,5):defaultHeroImages;if(hero.querySelector(".hero-background"))hero.querySelector(".hero-background").remove();const layer=document.createElement("div");layer.className="hero-background";layer.setAttribute("aria-hidden","true");layer.innerHTML='<img class="hero-background-slide is-active" alt=""><img class="hero-background-slide" alt="">';hero.insertAdjacentElement("afterbegin",layer);const slides=layer.querySelectorAll("img");let current=0,active=0;slides[0].src=urls[0];slides[0].onload=()=>{slides[0].classList.add("is-active");};let timer=null;const advance=()=>{const next=(current+1)%urls.length,slot=1-active;slides[slot].onload=()=>{slides[slot].classList.add("is-active");slides[active].classList.remove("is-active");active=slot;current=next;};slides[slot].onerror=()=>{slides[slot].removeAttribute("src");};slides[slot].src=urls[next];};if(timer)clearInterval(timer);timer=window.setInterval(advance,5000);}
 function imagesFor(s){const arr=Array.isArray(s.image_urls)?s.image_urls.filter(Boolean):[];if(arr.length)return arr.slice(0,4);if(s.image_url)return [s.image_url];return [fallbackImages[s.slug]||fallbackImages["house-for-rent"]];}
 function photoMarkup(s,i,extra=""){const imgs=imagesFor(s),first=imgs[0],second=imgs[1]||first;return '<div class="service-photo '+extra+'" data-slug="'+esc(s.slug)+'"><img class="service-slide is-active" src="'+esc(first)+'" alt="'+esc(s.name)+' photo 1" loading="lazy"><img class="service-slide" src="'+esc(second)+'" alt="" aria-hidden="true" loading="lazy"><span class="photo-number">0'+(i+1)+'</span><span class="photo-tag">SERVICE</span></div>';}
 function bindRotators(){document.querySelectorAll(".service-photo[data-slug]").forEach(el=>{const imgs=imagesFor(servicesBySlug[el.dataset.slug]||{});if(imgs.length<2)return;let index=0,active=0;const slides=el.querySelectorAll(".service-slide");window.setInterval(()=>{const next=(index+1)%imgs.length,slot=1-active;let swapped=false;slides[slot].onload=()=>{if(swapped)return;swapped=true;slides[slot].classList.add("is-active");slides[active].classList.remove("is-active");active=slot;index=next;};slides[slot].src=imgs[next];},2000);});}
@@ -19,7 +21,7 @@ function openBooking(button){const form=document.querySelector("#booking-form"),
 async function load(){
  const [sr,rr]=await Promise.all([supabase.from("site_settings").select("*").eq("id",1).maybeSingle(),supabase.from("services").select("*").eq("active",true).order("sort_order").order("name")]);
  const s=sr.data,services=rr.data||[];
- if(s){
+ if(s){initHeroCarousel(s.hero_image_urls);
   document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{a.href=wa(s.whatsapp_number);});
   document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href="tel:"+String(s.whatsapp_number||"").replace(/\D/g,"");});
   document.querySelectorAll(".footer-contact p").forEach(p=>p.innerHTML='<i class="fa-solid fa-location-dot"></i> '+esc(s.address));
