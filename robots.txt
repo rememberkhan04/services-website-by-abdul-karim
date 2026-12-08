@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Keep private administration and API endpoints out of search results.
+Disallow: /admin/
+Disallow: /api/
