@@ -21,7 +21,7 @@ function openBooking(button){const form=document.querySelector("#booking-form"),
 async function load(){
  const [sr,rr]=await Promise.all([supabase.from("site_settings").select("*").eq("id",1).maybeSingle(),supabase.from("services").select("*").eq("active",true).order("sort_order").order("name")]);
  const s=sr.data,services=rr.data||[];
- if(s){initHeroCarousel(s.hero_image_urls);
+ if(s){initHeroCarousel(s.hero_image_urls);document.querySelectorAll('a[href="store.html"],a[href="/store.html"]').forEach(link=>{if(s.store_visible===false){link.hidden=true;link.setAttribute("aria-hidden","true");}else{link.hidden=false;link.removeAttribute("aria-hidden");}});
   document.querySelectorAll('a[href*="wa.me"]').forEach(a=>{a.href=wa(s.whatsapp_number);});
   document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href="tel:"+String(s.whatsapp_number||"").replace(/\D/g,"");});
   document.querySelectorAll(".footer-contact p").forEach(p=>p.innerHTML='<i class="fa-solid fa-location-dot"></i> '+esc(s.address));
