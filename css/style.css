@@ -32,3 +32,6 @@ a,button,[role="button"],input[type="button"],input[type="submit"]{cursor:pointe
 .gallery-thumb img{width:100%;height:100%;object-fit:cover;border-radius:4px}
 body.gallery-open{overflow:hidden}
 @media(max-width:600px){.service-gallery-overlay{padding:10px}.service-gallery-dialog{padding:48px 10px 12px;grid-template-columns:36px minmax(0,1fr) 36px;gap:7px;border-radius:13px}.gallery-main-image{height:58vh}.gallery-arrow{width:34px;height:34px}.detail-service-photo{height:165px}.service-card-actions{gap:6px}}
+
+/* Homepage hero background slideshow */
+.hero{background-image:none;background-color:#263f35}.hero-background{position:absolute;inset:0;z-index:0;overflow:hidden}.hero-background-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;opacity:0;transition:opacity 1.1s ease-in-out}.hero-background-slide.is-active{opacity:1}.hero-shade{z-index:1}.hero-content,.hero-caption{z-index:2}
