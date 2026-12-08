@@ -20,7 +20,7 @@ export default async function handler(req, res) {
     const user = await response.json();
     if (user.app_metadata?.role !== "admin") return send(res, 403, { error: "Administrator access is required." });
     return send(res, 200, { ok: true }, {
-      "Set-Cookie": "kamil_admin_session=" + encodeURIComponent(token) + "; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=900"
+      "Set-Cookie": "kamil_admin_session=" + encodeURIComponent(token) + "; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=3600"
     });
   } catch {
     return send(res, 503, { error: "Could not verify the administrator session. Please try again." });
