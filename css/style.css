@@ -79,3 +79,6 @@ body.gallery-open{overflow:hidden}
 .store-gallery-thumb img{width:100%;height:100%;object-fit:cover;border-radius:4px}
 body.store-gallery-open{overflow:hidden}
 @media(max-width:600px){.store-gallery-overlay{padding:9px}.store-gallery-dialog{padding:52px 9px 12px;grid-template-columns:34px minmax(0,1fr) 34px;gap:7px;border-radius:13px}.store-gallery-main{height:58vh}.store-gallery-arrow{width:32px;height:32px}.store-product-gallery-button{width:36px;height:36px;right:8px;bottom:8px}}
+
+/* Product company / brand label */
+.store-product-brand{margin-top:4px;color:var(--text-muted,#71806f);font-size:.82rem;font-weight:700;letter-spacing:.02em}
